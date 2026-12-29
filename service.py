@@ -57,7 +57,7 @@ def rewrite_bio(
         return "AI 回覆格式不正確，請再試一次。", "", ""
 
     new_len = count_chars(rewritten_text)
-    msg = f"改寫完成，共 {new_len} 字。"
+    msg = f"改寫完成，共 {new_len} 字。送出前請再自己讀一遍。"
     if orig_len > 0 and new_len > orig_len * 1.5:
         msg += "改寫後比原文長很多，請確認內容。"
     return msg, rewritten_text, suggestions_text
