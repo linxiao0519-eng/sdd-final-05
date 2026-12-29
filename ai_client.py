@@ -9,6 +9,7 @@ load_dotenv()
 def build_prompt(text: str, tone: str) -> str:
     return (
         f"請將以下自傳或申請動機以「{tone}」的語氣改寫得更通順，並提供 3 條修改建議。\n"
+        "不要捏造原文沒有的經歷。\n"
         "請嚴格依照以下格式回覆：\n"
         "改寫：\n"
         "<改寫後的全文，可以分段>\n"
@@ -17,7 +18,6 @@ def build_prompt(text: str, tone: str) -> str:
         "建議：<第三條建議>\n\n"
         f"原文：\n{text}"
     )
-
 
 def call_ai(text: str, tone: str) -> str:
     api_key = os.getenv("GROQ_API_KEY")
