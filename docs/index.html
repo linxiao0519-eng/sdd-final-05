@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 自傳修飾小幫手</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+    h1 { color: #1f6feb; }
+    .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-top: 16px; background: #f6f8fa; }
+    code { background: #eaeef2; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>AI 自傳修飾小幫手</h1>
+  <p>期末上機考｜題目三。使用 Groq 免費方案（<code>openai/gpt-oss-20b</code>）將自傳或申請動機改寫為指定語氣，並提供修改建議。</p>
+
+  <div class="card">
+    <h2>支援語氣（6 種）</h2>
+    <p>正式、親切、簡潔、熱情、謙虛、自信</p>
+  </div>
+
+  <div class="card">
+    <h2>系統架構</h2>
+    <ul>
+      <li><code>config.py</code>：設定層，存放語氣清單、字數上下限、建議條數與模型名稱。</li>
+      <li><code>ai_client.py</code>：AI 呼叫層，讀取 API key、組出指令、呼叫 Groq，並提供假的 AI（<code>fake_ai</code>）。</li>
+      <li><code>service.py</code>：應用邏輯層，負責輸入檢查、字數計算、解析 AI 回覆與組合訊息。</li>
+      <li><code>app.py</code>：介面層，使用 Gradio 建立網頁畫面與操作流程。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>本機執行方式</h2>
+    <ol>
+      <li><code>pip install -r requirements.txt</code></li>
+      <li>複製 <code>.env.example</code> 為 <code>.env</code>，填入 <code>GROQ_API_KEY</code></li>
+      <li><code>python app.py</code></li>
+    </ol>
+  </div>
+</body>
+</html>
